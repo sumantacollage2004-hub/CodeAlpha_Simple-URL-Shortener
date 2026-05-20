@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snip — URL Shortener</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Background noise -->
+  <canvas id="grain"></canvas>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">
+      <span class="logo-icon">✂</span>
+      <span class="logo-text">snip</span>
+    </div>
+    <nav class="nav">
+      <button class="nav-btn active" data-tab="shorten">Shorten</button>
+      <button class="nav-btn" data-tab="history">History</button>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <main>
+    <section class="hero">
+      <p class="hero-eyebrow">Fast · Reliable · Free</p>
+      <h1 class="hero-title">Shorten any<br /><em>long URL</em> instantly.</h1>
+      <p class="hero-sub">Paste your link below and get a clean, shareable short URL in seconds.</p>
+    </section>
+
+    <!-- Shortener Tab -->
+    <div id="tab-shorten" class="tab active">
+      <div class="card shorten-card">
+        <div class="input-row">
+          <div class="input-wrap">
+            <span class="input-icon">🔗</span>
+            <input
+              id="urlInput"
+              type="text"
+              placeholder="https://your-very-long-url.com/goes/here..."
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </div>
+          <button id="shortenBtn" class="btn-shorten">
+            <span class="btn-label">Shorten</span>
+            <span class="btn-arrow">→</span>
+          </button>
+        </div>
+        <div id="errorMsg" class="error-msg hidden"></div>
+      </div>
+
+      <!-- Result -->
+      <div id="resultCard" class="card result-card hidden">
+        <div class="result-header">
+          <span class="result-badge">✓ Ready</span>
+          <span class="result-hint">Click to copy</span>
+        </div>
+        <div class="result-body">
+          <a id="shortLink" href="#" target="_blank" class="short-link"></a>
+          <button id="copyBtn" class="btn-copy" title="Copy to clipboard">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+          </button>
+        </div>
+        <div class="result-orig">
+          <span class="orig-label">Original:</span>
+          <span id="origUrl" class="orig-url"></span>
+        </div>
+        <div id="statsRow" class="stats-row hidden">
+          <span class="stat"><span id="statClicks">0</span> clicks</span>
+          <span class="stat-sep">·</span>
+          <span class="stat" id="statDate"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- History Tab -->
+    <div id="tab-history" class="tab hidden">
+      <div class="card history-card">
+        <div class="history-head">
+          <h2 class="history-title">Recent Links</h2>
+          <button id="refreshBtn" class="btn-refresh">↻ Refresh</button>
+        </div>
+        <div id="historyList" class="history-list">
+          <div class="loading-state">Loading…</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats bar -->
+    <div class="stats-bar">
+      <div class="stat-item">
+        <span class="stat-num" id="totalLinks">—</span>
+        <span class="stat-label">Links</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num" id="totalClicks">—</span>
+        <span class="stat-label">Total Clicks</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num">~6</span>
+        <span class="stat-label">Char Code</span>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>Built with Flask + SQLite · <span class="accent">snip</span></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
